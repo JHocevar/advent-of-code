@@ -10,11 +10,12 @@ func RunPart[I any](part1 func(I) int, part2 func(I) int, input I) int {
 	flag.Parse()
 
 	var ans int
-	if *part == 1 {
+	switch *part {
+	case 1:
 		ans = part1(input)
-	} else if *part == 2 {
+	case 2:
 		ans = part2(input)
-	} else {
+	default:
 		log.Fatal("Part must be 1 or 2")
 	}
 

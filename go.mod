@@ -1,3 +1,3 @@
 module github.com/jhocevar/advent-of-code
 
-go 1.19
+go 1.27

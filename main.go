@@ -20,6 +20,8 @@ func main() {
 		dayString = strconv.Itoa(*day)
 	}
 
+	fmt.Printf("Running %d Day %s Part %d\n", *year, dayString, *part)
+
 	filePath := "./" + strconv.Itoa(*year) + "/day" + dayString + "/main.go"
 
 	command := exec.Command("go", "run", filePath, "-part", strconv.Itoa(*part))
