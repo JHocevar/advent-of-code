@@ -4,7 +4,6 @@ import (
 	_ "embed"
 	"fmt"
 	"math"
-	"slices"
 	"strconv"
 	"strings"
 
@@ -17,31 +16,6 @@ var input string
 func main() {
 	ans := util.RunPart(part1, part2, input)
 	fmt.Println(ans)
-}
-
-// Basic Heap's Algorithm: https://en.wikipedia.org/wiki/Heap%27s_algorithm
-func permutations(k int, keys []string) [][]string {
-	perms := [][]string{slices.Clone(keys)}
-	if k == 1 {
-		return perms
-	}
-
-	for _, p := range permutations(k-1, keys) {
-		perms = append(perms, p)
-	}
-
-	for i := 0; i < k-1; i++ {
-		if k%2 == 0 {
-			keys[i], keys[k-1] = keys[k-1], keys[i]
-		} else {
-			keys[0], keys[k-1] = keys[k-1], keys[0]
-		}
-		for _, p := range permutations(k-1, keys) {
-			perms = append(perms, p)
-		}
-	}
-
-	return perms
 }
 
 func part1(input string) int {
@@ -73,7 +47,7 @@ func part1(input string) int {
 	for key := range allKeys {
 		keys = append(keys, key)
 	}
-	perms := permutations(len(keys), keys)
+	perms := util.Permutations(len(keys), keys)
 	smallestDistance := math.MaxInt
 	for _, perm := range perms {
 		distance := 0
@@ -119,7 +93,7 @@ func part2(input string) int {
 	for key := range allKeys {
 		keys = append(keys, key)
 	}
-	perms := permutations(len(keys), keys)
+	perms := util.Permutations(len(keys), keys)
 	longestDistance := 0
 	for _, perm := range perms {
 		distance := 0
